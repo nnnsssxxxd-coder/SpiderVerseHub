@@ -1,20 +1,28 @@
 # SpiderVerseHub
 
-Laboratorio web didattico, mobile-first, per esplorare elementi chimici e modelli teorici di materiali ispirati alla seta di ragno.
+Laboratorio web didattico, mobile-first, per esplorare i 118 elementi e calcolare la composizione di formule chimiche.
+
+## Funzioni
+- Tavola ricercabile con tutti i 118 elementi, numero atomico, nome e massa atomica indicativa.
+- Parser di formule chimiche con indici, parentesi tonde/quadre e idrati (separatore ·).
+- Calcolo della massa molare, numero totale di atomi, formula empirica e percentuali in massa per elemento.
+- Catalogo didattico di composti comuni per riconoscere alcune formule note.
+- Progetti e cronologia salvati localmente nel browser; esportazione JSON.
+
+## Precisione e limiti scientifici
+Il calcolo stechiometrico usa le masse atomiche riportate nel dataset. I valori sono indicativi/abridged e arrotondati; gli elementi radioattivi o privi di una composizione isotopica naturale caratteristica richiedono un isotopo specifico. Per risultati di riferimento usare le tabelle CIAAW/IUPAC aggiornate.
+
+Il parser verifica la sintassi e la composizione atomica della formula. **Non dimostra** che una formula arbitraria corrisponda a un composto stabile, isolabile o documentato: per questo serve una fonte chimica affidabile. Il catalogo interno è limitato ai composti elencati nel codice.
+
+La sola selezione di elementi non definisce rapporti stechiometrici né una reazione. Le proprietà meccaniche (resistenza, adesività, elasticità), termiche e di infiammabilità non si possono dedurre dalla formula molecolare: dipendono da struttura, fase, microstruttura, processo, condizioni e misure sperimentali. Gli slider sono parametri illustrativi manuali, non previsioni scientifiche. Non vengono convertiti in kg, MPa o Newton.
+
+## Fonti per i dati atomici
+- IUPAC, Periodic Table of Elements: https://iupac.org/what-we-do/periodic-table/
+- CIAAW / IUPAC, Atomic Weights: https://ciaaw.org/atomic-weights.htm
+- Tabella web dei pesi atomici IUPAC 2021/aggiornamenti: https://iupac.qmul.ac.uk/AtWt/
 
 ## Pubblicazione
-Il sito è una web app statica HTML/CSS/JavaScript, pronta per GitHub Pages. I dati dei progetti e della cronologia sono salvati localmente nel browser tramite `localStorage`.
+Il sito è una web app statica HTML/CSS/JavaScript pronta per GitHub Pages. In **Settings → Pages**, imposta **Build and deployment → Source: GitHub Actions**. Il workflow non tenta di abilitare Pages da solo perché la creazione del sito richiede permessi amministrativi che il token standard di Actions non possiede.
 
-## Stima automatica delle combinazioni
-Quando vengono selezionati due o più elementi, il laboratorio aggiorna automaticamente quattro indicatori comparativi: resistenza strutturale relativa, adesività potenziale, elasticità potenziale e stabilità termica relativa. Il calcolo usa un modello euristico trasparente basato sulla presenza relativa di famiglie elementari; mostra intervalli ampi (±20 punti) per rendere visibile l'incertezza.
-
-Questi punteggi non sono MPa, Newton, kg, temperature operative o percentuali di una sostanza. Non predicono una reazione, una formula stechiometrica, una fase o una microstruttura: la sola lista di elementi non contiene informazioni sufficienti. Per una previsione fisica attendibile servirebbero almeno composizione quantitativa, struttura, processo di fabbricazione e dati sperimentali di riferimento. Le stime sono quindi confronti didattici preliminari, non risultati sperimentali.
-
-## Limiti scientifici e sicurezza
-- L'inventario degli elementi non equivale a una formula molecolare o a una reazione validata.
-- Gli indici non rappresentano proprietà misurate e non vanno convertiti in carichi sostenibili o prestazioni reali.
-- Non sono fornite istruzioni di sintesi, dosaggi o procedure sperimentali.
-- Non inserire dati personali o credenziali: il sito statico non implementa account né sincronizzazione cloud.
-
-## Dati
-I simboli, i nomi, i numeri atomici e le masse atomiche standard indicative sono una tavola periodica di riferimento; per uso professionale verificare i valori aggiornati nelle fonti IUPAC/NIST.
+## Privacy e sicurezza
+Progetti e cronologia restano nel browser tramite localStorage; non sono sincronizzati tra dispositivi. Non inserire dati personali o credenziali. Il laboratorio non fornisce istruzioni di sintesi, dosaggi o procedure sperimentali.
