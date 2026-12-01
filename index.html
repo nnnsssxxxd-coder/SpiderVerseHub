@@ -34,8 +34,8 @@ let selected=new Set(),currentModel=null;
 const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('svh_'+k))??d}catch{return d}},write=(k,v)=>localStorage.setItem('svh_'+k,JSON.stringify(v));
 function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='lab')renderElements();if(id==='history')renderHistory();if(id==='projects')renderProjects();window.scrollTo({top:0,behavior:'smooth'})}
 function renderElements(){let q=(document.getElementById('searchEl')?.value||'').toLowerCase();const root=document.getElementById('elements');root.innerHTML=elementsData.filter(e=>e.join(' ').toLowerCase().includes(q)).map(e=>'<button class="el '+(selected.has(e[0])?'selected':'')+'" data-symbol="'+e[0]+'"><strong>'+e[0]+'</strong><small>'+e[2]+' · '+e[1]+'</small></button>').join('');root.querySelectorAll('.el').forEach(b=>b.addEventListener('click',()=>toggleEl(b.dataset.symbol)))}
-function toggleEl(s){selected.has(s)?selected.delete(s):selected.add(s);renderElements();document.getElementById('chosen').innerHTML=[...selected].map(s=>'<span class="chip">'+s+'</span>').join('')||'<span class="muted small">Nessun elemento selezionato.</span>'}
-function clearSelection(){selected.clear();renderElements();document.getElementById('chosen').innerHTML='<span class="muted small">Nessun elemento selezionato.</span>';document.getElementById('modelOut').innerHTML=''}
+function toggleEl(s){selected.has(s)?selected.delete(s):selected.add(s);renderElements();document.getElementById('chosen').innerHTML=[...selected].map(s=>'<span class="chip">'+s+'</span>').join('')||'<span class="muted small">Nessun elemento selezionato.</span>';updateSim()}
+function clearSelection(){selected.clear();renderElements();document.getElementById('chosen').innerHTML='<span class="muted small">Nessun elemento selezionato.</span>';document.getElementById('modelOut').innerHTML='';updateSim()}
 function makeModel(){if(!selected.size){alert('Seleziona almeno un elemento.');return}const els=elementsData.filter(e=>selected.has(e[0]));currentModel={name:document.getElementById('projectName').value.trim()||'Modello senza nome',elements:els.map(e=>({symbol:e[0],name:e[1],number:e[2],mass:e[3]})),created:new Date().toISOString()};const est=estimateComposition(els);document.getElementById('modelOut').innerHTML='<div class="notice"><b>Inventario elementare creato.</b><div class="formula">'+els.map(e=>e[0]).join(' · ')+'</div>'+els.length+' elementi distinti. Non è una formula molecolare bilanciata né prova di un composto stabile.</div>'+estimateMarkup(est)+'<button class="btn secondary" onclick="saveProject()">Salva progetto con nome</button>';updateSim();saveExperiment(false)}
 function values(){return ['strength','adhesion','elasticity','flammability'].map(id=>Number(document.getElementById(id).value))}
 function estimateComposition(els){
@@ -43,9 +43,9 @@ function estimateComposition(els){
  const carbon=has(['C']),light=has(['H','N','O','S','P']),network=has(['C','Si','B','P']),metals=has(['Li','Be','Na','Mg','Al','K','Ca','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Zr','Nb','Mo','Ag','Sn','W','Ta']),halogens=has(['F','Cl','Br','I']),rare=has(['Tc','Pm','Po','At','Rn','Fr','Ra','U','Np','Pu','Am','Cm','Bk','Cf','Es','Fm','Md','No','Lr','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts','Og']);
  const clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
  const strength=clamp(42+carbon*18+network*20+metals*9+light*5-halogens*12-rare*25);
- const adhesion=clamp(38+light*15+carbon*10+has(['O','N'])*18+has(['Si'])*5-hal ogenFix(halogens)*8);
+ const adhesion=clamp(38+light*15+carbon*10+has(['O','N'])*18+has(['Si'])*5-halogens*8);
  const elasticity=clamp(40+carbon*15+has(['H','N'])*12+has(['S'])*8+network*7-metals*13);
- const thermal=clamp(45+network*15+metals*9+has(['C'])*8-hal ogenFix(halogens)*5-rare*25);
+ const thermal=clamp(45+network*15+metals*9+has(['C'])*8-halogens*5-rare*25);
  return {strength,adhesion,elasticity,thermal,confidence:n===1?'non applicabile':n<=3?'molto bassa':'molto bassa',symbols};
 }
 
